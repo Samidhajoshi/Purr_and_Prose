@@ -8,6 +8,7 @@ import { useToast } from '../components/ui/ToastProvider'
 import Button from '../components/ui/Button'
 import CatLoader from '../components/ui/CatLoader'
 import FloatingStars from '../components/ui/FloatingStars'
+import { LaceSides } from '../components/ui/Lace'
 import Logo from '../components/layout/Logo'
 import MascotSays from '../components/mascot/MascotSays'
 import {
@@ -77,16 +78,17 @@ export default function OnboardingPage() {
   return (
     <div className="flex min-h-dvh flex-col">
       <FloatingStars />
+      <LaceSides />
       <header className="mx-auto flex w-full max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
         <Logo to="/onboarding" />
-        <span className="text-sm font-semibold text-plum-soft">Hi, {user.displayName}!</span>
+        <span className="text-sm font-semibold text-secondary">Hi, {user.displayName}!</span>
       </header>
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 pb-10 sm:px-6">
         {/* progress */}
         <ol className="flex items-center gap-2" aria-label={`Step ${step + 1} of ${STEPS.length}`}>
           {STEPS.map((s, i) => (
-            <li key={s.key} className={`h-2 flex-1 rounded-full transition-colors ${i <= step ? 'bg-plum' : 'bg-lilac'}`}>
+            <li key={s.key} className={`h-2 flex-1 rounded-full transition-colors ${i <= step ? 'bg-primary' : 'bg-petal'}`}>
               <span className="sr-only">{s.title}{i < step ? ' (done)' : i === step ? ' (current)' : ''}</span>
             </li>
           ))}
@@ -102,13 +104,13 @@ export default function OnboardingPage() {
           {current.key === 'level' && <LevelPicker value={state.readingLevel} onChange={set('readingLevel')} />}
           {current.key === 'genres' &&
             (genres.data ? <GenrePicker genres={genres.data} selected={state.genreIds} onChange={set('genreIds')} />
-              : <p role="alert" className="text-rose-deep">Could not load genres: {genres.error?.message}</p>)}
+              : <p role="alert" className="text-danger">Could not load genres: {genres.error?.message}</p>)}
           {current.key === 'authors' && <AuthorPicker value={state.authors} onChange={set('authors')} />}
           {current.key === 'books' && <ReadBooksPicker value={state.readBooks} onChange={set('readBooks')} />}
           {current.key === 'extras' && <LengthAndGoals value={state} onChange={setState} />}
 
           {error && (
-            <p role="alert" className="rounded-xl bg-blush px-4 py-3 text-sm font-semibold text-rose-deep">
+            <p role="alert" className="rounded-xl bg-blush px-4 py-3 text-sm font-semibold text-danger">
               {error}
             </p>
           )}
@@ -119,7 +121,7 @@ export default function OnboardingPage() {
             </Button>
             <div className="flex items-center gap-2">
               {(current.key === 'authors' || current.key === 'books') && (
-                <span className="hidden text-sm text-plum-soft sm:inline">Optional</span>
+                <span className="hidden text-sm text-secondary sm:inline">Optional</span>
               )}
               <Button onClick={next} loading={saving}>
                 {step === STEPS.length - 1 ? (

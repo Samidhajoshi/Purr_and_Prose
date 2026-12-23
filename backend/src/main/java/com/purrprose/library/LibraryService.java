@@ -191,6 +191,11 @@ public class LibraryService {
         return ApiException.conflict("ALREADY_IN_LIBRARY", "That book is already on one of your shelves.");
     }
 
+    /** Shelf state of an entry, for other packages that already hold the entity. */
+    public static ShelfRef shelfRefOf(UserBook ub) {
+        return shelfRef(ub);
+    }
+
     static ShelfRef shelfRef(UserBook ub) {
         return new ShelfRef(ub.getId(), ub.getStatus().name(), ub.getProgressPercent(), ub.getRating());
     }

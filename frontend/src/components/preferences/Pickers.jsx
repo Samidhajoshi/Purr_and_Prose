@@ -20,16 +20,16 @@ export function LevelPicker({ value, onChange }) {
             aria-checked={on}
             onClick={() => onChange(key)}
             className={`flex flex-col items-start gap-2 rounded-2xl border-2 p-4 text-left transition hover:-translate-y-0.5 ${
-              on ? 'border-plum bg-lilac shadow-[var(--shadow-book)]' : 'border-cocoa/15 bg-white/70 hover:border-lavender'
+              on ? 'border-primary bg-petal shadow-[var(--shadow-book)]' : 'border-secondary/15 bg-white/70 hover:border-accent'
             }`}
           >
             <span className="flex gap-1" aria-hidden="true">
               {[1, 2, 3].map((d) => (
-                <span key={d} className={`size-3 rounded-full ${d <= meta.dots ? 'bg-plum' : 'bg-plum/15'}`} />
+                <span key={d} className={`size-3 rounded-full ${d <= meta.dots ? 'bg-primary' : 'bg-primary/15'}`} />
               ))}
             </span>
             <span className="font-display text-xl font-bold">{meta.label}</span>
-            <span className="text-sm text-plum-soft">{meta.blurb}</span>
+            <span className="text-sm text-secondary">{meta.blurb}</span>
           </button>
         )
       })}
@@ -51,7 +51,7 @@ export function GenrePicker({ genres, selected, onChange }) {
             aria-pressed={on}
             onClick={() => toggle(g.id)}
             className={`flex items-center gap-1.5 rounded-full border-2 px-4 py-2 font-bold transition ${
-              on ? 'border-plum bg-plum text-cream' : 'border-lavender bg-white/70 text-plum hover:bg-lilac'
+              on ? 'border-primary bg-primary text-surface' : 'border-accent bg-white/70 text-primary hover:bg-petal'
             }`}
           >
             {on && <Check className="size-4" aria-hidden="true" />}
@@ -112,7 +112,7 @@ export function AuthorPicker({ value, onChange }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="relative">
-        <Search className="pointer-events-none absolute top-3.5 left-4 size-5 text-plum-soft" aria-hidden="true" />
+        <Search className="pointer-events-none absolute top-3.5 left-4 size-5 text-secondary" aria-hidden="true" />
         <input
           role="combobox"
           aria-expanded={suggestions.length > 0}
@@ -123,7 +123,7 @@ export function AuthorPicker({ value, onChange }) {
           onChange={(e) => setText(e.target.value)}
           onKeyDown={onKeyDown}
           placeholder="Start typing a name, e.g. Agatha Christie"
-          className="w-full rounded-full border-2 border-cocoa/15 bg-white/80 py-3 pr-4 pl-12 font-semibold text-plum focus:border-lavender focus:ring-4 focus:ring-lilac focus:outline-none"
+          className="w-full rounded-full border-2 border-secondary/15 bg-white/80 py-3 pr-4 pl-12 font-semibold text-primary focus:border-accent focus:ring-4 focus:ring-petal focus:outline-none"
         />
         {(suggestions.length > 0 || q.length >= 2) && text && (
           <ul id={listId} role="listbox" className="paper absolute inset-x-0 top-full z-20 mt-2 max-h-64 overflow-auto p-1">
@@ -137,10 +137,10 @@ export function AuthorPicker({ value, onChange }) {
                   e.preventDefault()
                   add(a)
                 }}
-                className={`flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 ${i === active ? 'bg-lilac' : 'hover:bg-blush/60'}`}
+                className={`flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 ${i === active ? 'bg-petal' : 'hover:bg-blush/60'}`}
               >
                 <span className="font-semibold">{a.name}</span>
-                <span className="text-xs text-plum-soft">{a.bookCount} book{a.bookCount === 1 ? '' : 's'} here</span>
+                <span className="text-xs text-secondary">{a.bookCount} book{a.bookCount === 1 ? '' : 's'} here</span>
               </li>
             ))}
             {text.trim().length >= 2 && !suggestions.some((s) => s.name.toLowerCase() === text.trim().toLowerCase()) && (
@@ -151,7 +151,7 @@ export function AuthorPicker({ value, onChange }) {
                   e.preventDefault()
                   add({ name: text.trim() })
                 }}
-                className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-plum-soft hover:bg-blush/60"
+                className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-secondary hover:bg-blush/60"
               >
                 <Plus className="size-4" aria-hidden="true" /> Add “{text.trim()}”
               </li>
@@ -162,7 +162,7 @@ export function AuthorPicker({ value, onChange }) {
       {value.length > 0 && (
         <ul className="flex flex-wrap gap-2" aria-label="Chosen authors">
           {value.map((a) => (
-            <li key={a.id ?? a.name} className="flex items-center gap-1 rounded-full bg-lilac py-1 pr-1 pl-3 font-semibold">
+            <li key={a.id ?? a.name} className="flex items-center gap-1 rounded-full bg-petal py-1 pr-1 pl-3 font-semibold">
               {a.name}
               <button
                 type="button"
@@ -214,7 +214,7 @@ export function ReadBooksPicker({ value, onChange }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="relative">
-        <Search className="pointer-events-none absolute top-3.5 left-4 size-5 text-plum-soft" aria-hidden="true" />
+        <Search className="pointer-events-none absolute top-3.5 left-4 size-5 text-secondary" aria-hidden="true" />
         <input
           ref={inputRef}
           type="search"
@@ -222,7 +222,7 @@ export function ReadBooksPicker({ value, onChange }) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Search by title, author or ISBN"
-          className="w-full rounded-full border-2 border-cocoa/15 bg-white/80 py-3 pr-4 pl-12 font-semibold text-plum focus:border-lavender focus:ring-4 focus:ring-lilac focus:outline-none"
+          className="w-full rounded-full border-2 border-secondary/15 bg-white/80 py-3 pr-4 pl-12 font-semibold text-primary focus:border-accent focus:ring-4 focus:ring-petal focus:outline-none"
         />
       </div>
       {q.length >= 2 && (
@@ -233,24 +233,24 @@ export function ReadBooksPicker({ value, onChange }) {
                 type="button"
                 onClick={() => add(b)}
                 disabled={chosen.has(b.id)}
-                className="flex w-full items-center gap-3 rounded-2xl border-2 border-cocoa/10 bg-white/70 p-2 text-left transition hover:border-lavender disabled:opacity-50"
+                className="flex w-full items-center gap-3 rounded-2xl border-2 border-secondary/10 bg-white/70 p-2 text-left transition hover:border-accent disabled:opacity-50"
               >
                 <BookCover book={b} size="sm" className="w-10 shrink-0" />
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold line-clamp-1">{b.title}</span>
-                  <span className="block text-sm text-plum-soft line-clamp-1">{b.authors.map((a) => a.name).join(', ')}</span>
+                  <span className="block text-sm text-secondary line-clamp-1">{b.authors.map((a) => a.name).join(', ')}</span>
                 </span>
-                {chosen.has(b.id) ? <Check className="size-5 text-sage-deep" aria-label="Added" /> : <Plus className="size-5" aria-hidden="true" />}
+                {chosen.has(b.id) ? <Check className="size-5 text-success" aria-label="Added" /> : <Plus className="size-5" aria-hidden="true" />}
               </button>
             </li>
           ))}
-          {!loading && results.length === 0 && <li className="text-sm text-plum-soft">No matches in our catalogue yet.</li>}
+          {!loading && results.length === 0 && <li className="text-sm text-secondary">No matches in our catalogue yet.</li>}
         </ul>
       )}
       {value.length > 0 && (
         <ul className="flex flex-col gap-2" aria-label="Books you have read">
           {value.map(({ book, rating }, i) => (
-            <li key={book.id} className="flex flex-wrap items-center gap-3 rounded-2xl bg-sage/40 p-3">
+            <li key={book.id} className="flex flex-wrap items-center gap-3 rounded-2xl bg-highlight/40 p-3">
               <BookCover book={book} size="sm" className="w-10 shrink-0" />
               <span className="min-w-0 flex-1 font-bold">{book.title}</span>
               <StarInput
@@ -291,11 +291,11 @@ export function LengthAndGoals({ value, onChange }) {
               aria-checked={value.preferredLength === k}
               onClick={() => set('preferredLength')(k)}
               className={`rounded-2xl border-2 px-4 py-2 text-left transition ${
-                value.preferredLength === k ? 'border-plum bg-lilac' : 'border-cocoa/15 bg-white/70 hover:border-lavender'
+                value.preferredLength === k ? 'border-primary bg-petal' : 'border-secondary/15 bg-white/70 hover:border-accent'
               }`}
             >
               <span className="block font-bold">{meta.label}</span>
-              <span className="block text-xs text-plum-soft">{meta.hint}</span>
+              <span className="block text-xs text-secondary">{meta.hint}</span>
             </button>
           ))}
         </div>
@@ -310,7 +310,7 @@ export function LengthAndGoals({ value, onChange }) {
           value={value.yearlyGoalBooks ?? ''}
           onChange={(e) => set('yearlyGoalBooks')(e.target.value ? Math.max(1, Math.min(1000, Number(e.target.value))) : null)}
           placeholder="e.g. 12"
-          className="w-40 rounded-xl border-2 border-cocoa/15 bg-white/80 px-3 py-2 font-semibold text-plum focus:border-lavender focus:ring-4 focus:ring-lilac focus:outline-none"
+          className="w-40 rounded-xl border-2 border-secondary/15 bg-white/80 px-3 py-2 font-semibold text-primary focus:border-accent focus:ring-4 focus:ring-petal focus:outline-none"
         />
       </label>
       <label className="flex flex-col gap-1">
@@ -320,7 +320,7 @@ export function LengthAndGoals({ value, onChange }) {
           value={value.readingGoalNote ?? ''}
           onChange={(e) => set('readingGoalNote')(e.target.value)}
           placeholder="Read more non-fiction, finish one classic a month…"
-          className="rounded-xl border-2 border-cocoa/15 bg-white/80 px-3 py-2 text-plum focus:border-lavender focus:ring-4 focus:ring-lilac focus:outline-none"
+          className="rounded-xl border-2 border-secondary/15 bg-white/80 px-3 py-2 text-primary focus:border-accent focus:ring-4 focus:ring-petal focus:outline-none"
         />
       </label>
       <label className="flex items-start gap-3">
@@ -328,11 +328,11 @@ export function LengthAndGoals({ value, onChange }) {
           type="checkbox"
           checked={value.strictLevelFilter}
           onChange={(e) => set('strictLevelFilter')(e.target.checked)}
-          className="mt-1 size-5 accent-plum"
+          className="mt-1 size-5 accent-primary"
         />
         <span>
           <span className="block font-bold">Only recommend books at my reading level</span>
-          <span className="block text-sm text-plum-soft">Off by default: a book a level up or down can still be a wonderful surprise.</span>
+          <span className="block text-sm text-secondary">Off by default: a book a level up or down can still be a wonderful surprise.</span>
         </span>
       </label>
     </div>

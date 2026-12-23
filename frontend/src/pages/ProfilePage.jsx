@@ -79,7 +79,7 @@ function PasswordForm() {
     <form onSubmit={submit} noValidate className="paper flex flex-col gap-4 p-6">
       <h2 className="text-2xl font-bold">Change password</h2>
       {errors.form && !errors.newPassword && (
-        <p role="alert" className="text-sm font-semibold text-rose-deep">
+        <p role="alert" className="text-sm font-semibold text-danger">
           {errors.form}
         </p>
       )}
@@ -125,7 +125,7 @@ export default function ProfilePage() {
         <CatMascot expression="thinking" size={90} />
         <div>
           <h1 className="text-3xl font-bold sm:text-4xl">Your library card</h1>
-          {since && <p className="text-plum-soft">Reader since {since}</p>}
+          {since && <p className="text-secondary">Reader since {since}</p>}
         </div>
       </header>
       <div className="grid gap-6 lg:grid-cols-2">

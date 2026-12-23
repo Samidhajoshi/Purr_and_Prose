@@ -66,7 +66,8 @@ purr-and-prose/
 │       │   ├── library/         # (phase 2) UserBook
 │       │   ├── classification/  # (phase 3) level predictions, admin override
 │       │   ├── recommendation/  # (phase 3) candidate building + MlClient
-│       │   └── analytics/       # (phase 4)
+│       │   ├── discovery/       # (phase 4) trending, popular in genres, hidden gems
+│       │   └── analytics/       # (phase 4) reading stats and goal pace
 │       ├── main/resources/
 │       │   ├── application.yml
 │       │   └── db/migration/    # Flyway: V1__init_schema.sql, ...

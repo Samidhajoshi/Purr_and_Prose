@@ -23,7 +23,7 @@ export function TopReason({ reasons }) {
   if (!r) return null
   const Icon = (SIGNAL[r.signal] ?? SIGNAL.popularity).icon
   return (
-    <p className="mt-auto flex items-start gap-1.5 text-sm font-semibold text-sage-deep">
+    <p className="mt-auto flex items-start gap-1.5 text-sm font-semibold text-success">
       <Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <span>{r.text}</span>
     </p>
@@ -38,11 +38,11 @@ export function ReasonList({ reasons }) {
         const meta = SIGNAL[r.signal] ?? SIGNAL.popularity
         return (
           <li key={i} className="flex items-start gap-2">
-            <meta.icon className="mt-0.5 size-4 shrink-0 text-sage-deep" aria-hidden="true" />
+            <meta.icon className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
             <span>
               {r.text}
               {r.evidenceBookId && (
-                <Link to={`/books/${r.evidenceBookId}`} className="ml-1 text-sm font-bold text-plum-soft underline decoration-lavender underline-offset-2 hover:text-plum">
+                <Link to={`/books/${r.evidenceBookId}`} className="ml-1 text-sm font-bold text-secondary underline decoration-accent underline-offset-2 hover:text-primary">
                   see that book
                 </Link>
               )}

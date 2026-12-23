@@ -4,9 +4,9 @@ import { CheckCircle2, Info, TriangleAlert, X } from 'lucide-react'
 const ToastContext = createContext(null)
 
 const STYLES = {
-  success: { icon: CheckCircle2, ring: 'border-sage', iconClass: 'text-sage-deep' },
-  error: { icon: TriangleAlert, ring: 'border-blush', iconClass: 'text-rose-deep' },
-  info: { icon: Info, ring: 'border-lavender', iconClass: 'text-plum' },
+  success: { icon: CheckCircle2, ring: 'border-highlight', iconClass: 'text-success' },
+  error: { icon: TriangleAlert, ring: 'border-blush', iconClass: 'text-danger' },
+  info: { icon: Info, ring: 'border-accent', iconClass: 'text-primary' },
 }
 
 export function ToastProvider({ children }) {
@@ -52,10 +52,10 @@ export function ToastProvider({ children }) {
               className={`paper pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 border-2 px-4 py-3 ${ring}`}
             >
               <Icon className={`mt-0.5 size-5 shrink-0 ${iconClass}`} aria-hidden="true" />
-              <p className="flex-1 text-sm font-semibold text-plum">{message}</p>
+              <p className="flex-1 text-sm font-semibold text-primary">{message}</p>
               <button
                 onClick={() => dismiss(id)}
-                className="rounded-full p-1 text-plum-soft hover:bg-blush"
+                className="rounded-full p-1 text-secondary hover:bg-blush"
                 aria-label="Dismiss notification"
               >
                 <X className="size-4" />

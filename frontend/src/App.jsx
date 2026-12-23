@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import AppLayout from './components/layout/AppLayout'
 import { OnboardingGate, OnboardingOnly, ProtectedRoute, PublicOnlyRoute } from './components/layout/RouteGuards'
@@ -12,6 +13,10 @@ import BookDetailPage from './pages/BookDetailPage'
 import LibraryPage from './pages/LibraryPage'
 import OnboardingPage from './pages/OnboardingPage'
 import PreferencesPage from './pages/PreferencesPage'
+import CatLoader from './components/ui/CatLoader'
+
+// Charts (Recharts) are only needed on the stats page, so it is loaded on demand.
+const StatsPage = lazy(() => import('./pages/StatsPage'))
 
 export default function App() {
   return (
@@ -32,6 +37,7 @@ export default function App() {
             <Route path="/discover" element={<CataloguePage />} />
             <Route path="/books/:id" element={<BookDetailPage />} />
             <Route path="/library" element={<LibraryPage />} />
+            <Route path="/stats" element={<Suspense fallback={<CatLoader message="Counting your books…" />}><StatsPage /></Suspense>} />
             <Route path="/preferences" element={<PreferencesPage />} />
             <Route path="/profile" element={<ProfilePage />} />
           </Route>

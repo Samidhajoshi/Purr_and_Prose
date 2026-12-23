@@ -2,10 +2,10 @@ import { Loader2 } from 'lucide-react'
 
 const VARIANTS = {
   primary:
-    'bg-plum text-cream shadow-[0_3px_0_#2f2236] hover:-translate-y-0.5 hover:shadow-[0_5px_0_#2f2236] active:translate-y-0.5 active:shadow-[0_1px_0_#2f2236]',
+    'bg-primary text-surface shadow-[0_3px_0_var(--color-ink)] hover:-translate-y-0.5 hover:shadow-[0_5px_0_var(--color-ink)] active:translate-y-0.5 active:shadow-[0_1px_0_var(--color-ink)]',
   secondary:
-    'bg-lilac text-plum border border-lavender hover:bg-lavender/70',
-  ghost: 'text-plum hover:bg-blush/70',
+    'bg-petal text-primary border border-accent hover:bg-accent/70',
+  ghost: 'text-primary hover:bg-blush/70',
 }
 
 export default function Button({

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 // A soft, deterministic colour for each book, so the same book always looks the same while its cover loads.
-const SPINES = ['#C9B6E4', '#F5DCE5', '#C9D7C1', '#E9DDF7', '#EBCFB2', '#D7C4E8']
+const SPINES = ['#F3A2A9', '#F7C9CE', '#FCEBEC', '#EB7B91', '#F9E0E3', '#F0B3C0']
 
 function hash(text) {
   let h = 0
@@ -24,10 +24,10 @@ export default function BookCover({ book, className = '', size = 'md' }) {
         style={{ background: SPINES[hash(book.title) % SPINES.length] }}
         aria-hidden={state === 'loaded' || undefined}
       >
-        <span className={`font-display leading-tight font-bold text-plum ${size === 'sm' ? 'text-xs line-clamp-4' : 'text-lg line-clamp-5'}`}>
+        <span className={`font-display leading-tight font-bold text-primary ${size === 'sm' ? 'text-xs line-clamp-4' : 'text-lg line-clamp-5'}`}>
           {book.title}
         </span>
-        <span className="text-xs text-plum-soft line-clamp-2">{book.authors?.[0]?.name}</span>
+        <span className="text-xs text-secondary line-clamp-2">{book.authors?.[0]?.name}</span>
         {state === 'loading' && src && <span className="absolute inset-0 animate-pulse bg-white/20" />}
       </div>
       {src && state !== 'failed' && (

@@ -10,12 +10,12 @@ import Button from '../ui/Button'
 function CardSkeleton() {
   return (
     <div className="paper flex animate-pulse gap-4 p-4" aria-hidden="true">
-      <div className="h-36 w-24 rounded-lg bg-lilac sm:w-28" />
+      <div className="h-36 w-24 rounded-lg bg-petal sm:w-28" />
       <div className="flex flex-1 flex-col gap-2 pt-1">
-        <div className="h-5 w-3/4 rounded bg-lilac" />
+        <div className="h-5 w-3/4 rounded bg-petal" />
         <div className="h-4 w-1/2 rounded bg-blush" />
-        <div className="h-4 w-full rounded bg-parchment" />
-        <div className="h-4 w-5/6 rounded bg-parchment" />
+        <div className="h-4 w-full rounded bg-wash" />
+        <div className="h-4 w-5/6 rounded bg-wash" />
       </div>
     </div>
   )
@@ -32,11 +32,11 @@ export default function RecommendedSection() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="for-you" className="text-2xl font-bold">Recommended for you</h2>
-          <p className="text-plum-soft">Picked from what you have read, rated and told us you love.</p>
+          <p className="text-secondary">Picked from what you have read, rated and told us you love.</p>
         </div>
-        <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-plum-soft">
+        <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-secondary">
           <input type="checkbox" checked={includeRead} onChange={(e) => setIncludeRead(e.target.checked)}
-            className="size-4 accent-plum" />
+            className="size-4 accent-primary" />
           Include books I have read
         </label>
       </div>

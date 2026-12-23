@@ -13,7 +13,7 @@ function Section({ title, hint, children }) {
     <section className="paper flex flex-col gap-4 p-5 sm:p-6">
       <div>
         <h2 className="text-xl font-bold">{title}</h2>
-        {hint && <p className="text-sm text-plum-soft">{hint}</p>}
+        {hint && <p className="text-sm text-secondary">{hint}</p>}
       </div>
       {children}
     </section>
@@ -82,7 +82,7 @@ export default function PreferencesPage() {
         <CatMascot expression="thinking" size={90} />
         <div>
           <h1 className="text-3xl font-bold sm:text-4xl">Reading preferences</h1>
-          <p className="text-plum-soft">Tastes change. Tell Purrcival what you are in the mood for.</p>
+          <p className="text-secondary">Tastes change. Tell Purrcival what you are in the mood for.</p>
         </div>
       </header>
       <Section title="Reading level">
@@ -99,10 +99,10 @@ export default function PreferencesPage() {
       </Section>
 
       {/* sticky save bar */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-cocoa/10 bg-cream/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-secondary/10 bg-surface/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-end gap-4 px-4 py-3 sm:px-6">
-          {error && <p role="alert" className="text-sm font-semibold text-rose-deep">{error}</p>}
-          {!error && dirty && <p className="text-sm text-plum-soft">You have unsaved changes.</p>}
+          {error && <p role="alert" className="text-sm font-semibold text-danger">{error}</p>}
+          {!error && dirty && <p className="text-sm text-secondary">You have unsaved changes.</p>}
           <Button onClick={save} loading={saving} disabled={!dirty}>
             Save preferences
           </Button>

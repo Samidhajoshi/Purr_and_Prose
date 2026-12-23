@@ -40,6 +40,21 @@ export const recommendationsApi = {
     unwrap(client.get('/recommendations', { params: { limit, includeRead } })),
   similar: (bookId, limit = 6) => unwrap(client.get(`/recommendations/similar/${bookId}`, { params: { limit } })),
   explain: (bookId) => unwrap(client.get(`/recommendations/explain/${bookId}`)),
+  /** Books similar to one the reader recently enjoyed; seed is null when there is no suitable book yet. */
+  becauseYouRead: (limit = 10) => unwrap(client.get('/recommendations/because-you-read', { params: { limit } })),
+}
+
+/** Non-personalised home rows. `source` says what a row ranks on: COMMUNITY activity or CATALOGUE data. */
+export const discoverApi = {
+  trending: (limit = 12) => unwrap(client.get('/discover/trending', { params: { limit } })),
+  favouriteGenres: (limit = 12) => unwrap(client.get('/discover/favourite-genres', { params: { limit } })),
+  hiddenGems: (limit = 12) => unwrap(client.get('/discover/hidden-gems', { params: { limit } })),
+}
+
+export const analyticsApi = {
+  overview: () => unwrap(client.get('/analytics/overview')),
+  taste: () => unwrap(client.get('/analytics/genres')),
+  activity: (months = 12) => unwrap(client.get('/analytics/reading-activity', { params: { months } })),
 }
 
 export const adminApi = {

@@ -37,35 +37,35 @@ function EntryRow({ entry, onChanged }) {
           <Link to={`/books/${book.id}`} className="font-display text-lg leading-snug font-bold hover:underline">
             {book.title}
           </Link>
-          <p className="text-sm font-semibold text-cocoa">{book.authors.map((a) => a.name).join(', ')}</p>
+          <p className="text-sm font-semibold text-secondary">{book.authors.map((a) => a.name).join(', ')}</p>
           {entry.status === 'CURRENTLY_READING' && (
             <div className="mt-1 flex items-center gap-2" aria-label={`${entry.progressPercent}% read`}>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-lilac">
-                <div className="h-full rounded-full bg-plum transition-all" style={{ width: `${entry.progressPercent}%` }} />
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-petal">
+                <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${entry.progressPercent}%` }} />
               </div>
               <span className="text-xs font-bold">{entry.progressPercent}%</span>
             </div>
           )}
           {entry.status === 'READ' && entry.rating && <RatingDisplay value={entry.rating} />}
-          <p className="text-xs text-plum-soft">
+          <p className="text-xs text-secondary">
             {entry.startedAt && <>Started {formatDate(entry.startedAt)}</>}
             {entry.startedAt && entry.finishedAt && ' · '}
             {entry.finishedAt && <>{entry.status === 'DROPPED' ? 'Stopped' : 'Finished'} {formatDate(entry.finishedAt)}</>}
             {!entry.startedAt && !entry.finishedAt && entry.fromOnboarding && 'Read before you joined'}
           </p>
-          {entry.notes && <p className="mt-1 text-sm text-plum-soft italic line-clamp-2">“{entry.notes}”</p>}
+          {entry.notes && <p className="mt-1 text-sm text-secondary italic line-clamp-2">“{entry.notes}”</p>}
         </div>
         <button
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls={panelId}
-          className="flex h-fit items-center gap-1 rounded-full px-3 py-1.5 text-sm font-bold text-plum hover:bg-lilac"
+          className="flex h-fit items-center gap-1 rounded-full px-3 py-1.5 text-sm font-bold text-primary hover:bg-petal"
         >
           Edit <ChevronDown className={`size-4 transition ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
         </button>
       </div>
       {open && (
-        <div id={panelId} className="flex animate-page-in flex-col gap-4 border-t border-cocoa/10 bg-cream/60 p-4">
+        <div id={panelId} className="flex animate-page-in flex-col gap-4 border-t border-secondary/10 bg-surface/60 p-4">
           <ShelfButtons bookId={book.id} entry={entry} onChange={onChanged} />
           <ShelfDetails key={entry.status} entry={entry} onSaved={onChanged} onRemoved={onChanged} />
         </div>
@@ -86,7 +86,7 @@ export default function LibraryPage() {
     <div className="flex flex-col gap-6">
       <header>
         <h1 className="text-3xl font-bold sm:text-4xl">My Library</h1>
-        <p className="text-plum-soft">Every book you have met, and every one you mean to.</p>
+        <p className="text-secondary">Every book you have met, and every one you mean to.</p>
       </header>
 
       <div role="tablist" aria-label="Shelves" className="flex gap-2 overflow-x-auto pb-1">
@@ -101,13 +101,13 @@ export default function LibraryPage() {
               aria-controls="shelf-panel"
               onClick={() => select(s)}
               className={`flex shrink-0 items-center gap-2 rounded-full border-2 px-4 py-2 font-bold transition ${
-                on ? 'border-plum bg-plum text-cream' : `border-transparent ${meta.tint} text-plum hover:border-lavender`
+                on ? 'border-primary bg-primary text-surface' : `border-transparent ${meta.tint} text-primary hover:border-accent`
               }`}
             >
               <meta.icon className="size-4" aria-hidden="true" />
               {meta.label}
               {data?.counts && (
-                <span className={`rounded-full px-2 text-xs ${on ? 'bg-cream/20' : 'bg-white/70'}`}>{data.counts[s]}</span>
+                <span className={`rounded-full px-2 text-xs ${on ? 'bg-surface/20' : 'bg-white/70'}`}>{data.counts[s]}</span>
               )}
             </button>
           )
@@ -123,7 +123,7 @@ export default function LibraryPage() {
           </EmptyState>
         ) : data.entries.items.length === 0 ? (
           <EmptyState expression={EMPTY[status][0]} title={EMPTY[status][1]}
-            action={<Link to="/discover" className="rounded-full bg-plum px-5 py-2.5 font-bold text-cream">Go to Discover</Link>}>
+            action={<Link to="/discover" className="rounded-full bg-primary px-5 py-2.5 font-bold text-surface">Go to Discover</Link>}>
             {EMPTY[status][2]}
           </EmptyState>
         ) : (

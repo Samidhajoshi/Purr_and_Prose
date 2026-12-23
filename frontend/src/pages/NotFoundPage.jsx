@@ -9,7 +9,7 @@ export default function NotFoundPage() {
           I have checked every shelf, even the dusty top one. This page is not here.
         </p>
       </MascotSays>
-      <Link to="/" className="rounded-full bg-plum px-6 py-3 font-bold text-cream shadow-[0_3px_0_#2f2236]">
+      <Link to="/" className="rounded-full bg-primary px-6 py-3 font-bold text-surface shadow-[0_3px_0_var(--color-ink)]">
         Back to the bookshop
       </Link>
     </div>

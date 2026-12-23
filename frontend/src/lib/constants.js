@@ -1,10 +1,10 @@
 import { BookmarkPlus, BookOpen, CheckCircle2, CircleSlash } from 'lucide-react'
 
 export const STATUSES = {
-  WANT_TO_READ: { label: 'Want to Read', short: 'Want to read', icon: BookmarkPlus, tint: 'bg-lilac', text: 'text-plum' },
-  CURRENTLY_READING: { label: 'Currently Reading', short: 'Reading', icon: BookOpen, tint: 'bg-blush', text: 'text-plum' },
-  READ: { label: 'Read', short: 'Read', icon: CheckCircle2, tint: 'bg-sage', text: 'text-plum' },
-  DROPPED: { label: 'Dropped', short: 'Dropped', icon: CircleSlash, tint: 'bg-parchment', text: 'text-cocoa' },
+  WANT_TO_READ: { label: 'Want to Read', short: 'Want to read', icon: BookmarkPlus, tint: 'bg-petal', text: 'text-primary' },
+  CURRENTLY_READING: { label: 'Currently Reading', short: 'Reading', icon: BookOpen, tint: 'bg-blush', text: 'text-primary' },
+  READ: { label: 'Read', short: 'Read', icon: CheckCircle2, tint: 'bg-highlight', text: 'text-primary' },
+  DROPPED: { label: 'Dropped', short: 'Dropped', icon: CircleSlash, tint: 'bg-wash', text: 'text-secondary' },
 }
 export const STATUS_ORDER = ['WANT_TO_READ', 'CURRENTLY_READING', 'READ', 'DROPPED']
 

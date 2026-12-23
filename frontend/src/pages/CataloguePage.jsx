@@ -65,20 +65,20 @@ export default function CataloguePage() {
     <div className="flex flex-col gap-6">
       <header>
         <h1 className="text-3xl font-bold sm:text-4xl">Discover</h1>
-        <p className="text-plum-soft">Wander the shelves, or ask for something specific.</p>
+        <p className="text-secondary">Wander the shelves, or ask for something specific.</p>
       </header>
 
       {/* search bar */}
       <div className="paper flex flex-col gap-3 p-3 sm:flex-row sm:items-center">
         <label className="relative flex flex-1 items-center">
           <span className="sr-only">Search books</span>
-          <Search className="pointer-events-none absolute left-4 size-5 text-plum-soft" aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-4 size-5 text-secondary" aria-hidden="true" />
           <input
             type="search"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Title, author or ISBN…"
-            className="w-full rounded-full border-2 border-transparent bg-cream py-3 pr-4 pl-12 font-semibold text-plum placeholder:text-plum-soft/70 focus:border-lavender focus:outline-none"
+            className="w-full rounded-full border-2 border-transparent bg-surface py-3 pr-4 pl-12 font-semibold text-primary placeholder:text-secondary/70 focus:border-accent focus:outline-none"
           />
         </label>
         <div className="flex gap-2">
@@ -120,7 +120,7 @@ export default function CataloguePage() {
                 onClick={() => toggleGenre(g.slug)}
                 aria-pressed={on}
                 className={`rounded-full border-2 px-3 py-1 text-sm font-bold transition ${
-                  on ? 'border-plum bg-plum text-cream' : 'border-lavender bg-white/60 text-plum hover:bg-lilac'
+                  on ? 'border-primary bg-primary text-surface' : 'border-accent bg-white/60 text-primary hover:bg-petal'
                 }`}
               >
                 {g.name}
@@ -181,7 +181,7 @@ export default function CataloguePage() {
           </EmptyState>
         ) : (
           <div className={`flex flex-col gap-6 transition-opacity ${results.loading ? 'opacity-60' : ''}`}>
-            <p className="text-sm font-semibold text-plum-soft">
+            <p className="text-sm font-semibold text-secondary">
               {results.data.totalItems.toLocaleString()} book{results.data.totalItems === 1 ? '' : 's'}
               {filters.q && <> for “{filters.q}”</>}
             </p>
@@ -216,7 +216,7 @@ function YearField({ label, value, onCommit }) {
   }
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-xs font-bold tracking-wide text-plum-soft uppercase">{label}</span>
+      <span className="text-xs font-bold tracking-wide text-secondary uppercase">{label}</span>
       <input
         inputMode="numeric"
         placeholder="e.g. 1950"
@@ -224,7 +224,7 @@ function YearField({ label, value, onCommit }) {
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => e.key === 'Enter' && commit()}
-        className="rounded-xl border-2 border-cocoa/15 bg-white/80 px-3 py-2 font-semibold text-plum focus:border-lavender focus:ring-4 focus:ring-lilac focus:outline-none"
+        className="rounded-xl border-2 border-secondary/15 bg-white/80 px-3 py-2 font-semibold text-primary focus:border-accent focus:ring-4 focus:ring-petal focus:outline-none"
       />
     </label>
   )

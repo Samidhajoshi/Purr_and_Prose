@@ -38,7 +38,7 @@ export default function LevelAdminPanel({ book, onLevelChange }) {
   }
 
   return (
-    <section aria-labelledby="librarian" className="flex flex-col gap-3 rounded-2xl border-2 border-dashed border-lavender p-4">
+    <section aria-labelledby="librarian" className="flex flex-col gap-3 rounded-2xl border-2 border-dashed border-accent p-4">
       <h2 id="librarian" className="flex items-center gap-2 text-lg font-bold">
         <ShieldCheck className="size-5" aria-hidden="true" /> Librarian tools
       </h2>
@@ -46,7 +46,7 @@ export default function LevelAdminPanel({ book, onLevelChange }) {
         <div className="flex flex-col gap-1">
           <label htmlFor={`admin-level-${book.id}`} className="text-sm font-bold">Reading level</label>
           <select id={`admin-level-${book.id}`} value={chosen} onChange={(e) => setChosen(e.target.value)}
-            className="rounded-xl border-2 border-lavender bg-white px-3 py-2 font-semibold">
+            className="rounded-xl border-2 border-accent bg-white px-3 py-2 font-semibold">
             {Object.entries(LEVELS).map(([key, l]) => <option key={key} value={key}>{l.label}</option>)}
           </select>
         </div>
@@ -65,9 +65,9 @@ export default function LevelAdminPanel({ book, onLevelChange }) {
         )}
       </div>
       {last && last.method === 'AUTOMATIC' && (
-        <div className="text-sm text-plum-soft">
+        <div className="text-sm text-secondary">
           <p>
-            Classifier: <strong className="text-plum">{LEVELS[last.level].label}</strong>, {Math.round(last.confidence * 100)}% confidence ·
+            Classifier: <strong className="text-primary">{LEVELS[last.level].label}</strong>, {Math.round(last.confidence * 100)}% confidence ·
             Flesch {last.fleschReadingEase} · {last.sampleWordCount.toLocaleString()} words from{' '}
             {last.textSource === 'FULL_TEXT_EXTRACT' ? 'the full text' : 'the description'} · {last.modelVersion}
           </p>

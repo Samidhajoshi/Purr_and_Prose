@@ -5,12 +5,12 @@
  * Expressions: happy | curious | reading | sleepy | surprised | sad | thinking | celebrating
  */
 
-const PLUM = '#493653'
+const PLUM = '#3B0A18'
 const FUR = '#D9A47A'
 const FUR_DARK = '#B9825A'
 const MUZZLE = '#FFF1E0'
-const PINK = '#E8A0B4'
-const SAGE = '#9DB494'
+const PINK = '#EB7B91'
+const SAGE = '#C04468'
 
 function Eyes({ expression }) {
   switch (expression) {
@@ -116,8 +116,8 @@ function Paws({ expression }) {
 function Book() {
   return (
     <g>
-      <path d="M58 160 Q79 150 100 160 L100 192 Q79 182 58 192 Z" fill="#C9B6E4" stroke={PLUM} strokeWidth="2" />
-      <path d="M142 160 Q121 150 100 160 L100 192 Q121 182 142 192 Z" fill="#E9DDF7" stroke={PLUM} strokeWidth="2" />
+      <path d="M58 160 Q79 150 100 160 L100 192 Q79 182 58 192 Z" fill="#EB7B91" stroke={PLUM} strokeWidth="2" />
+      <path d="M142 160 Q121 150 100 160 L100 192 Q121 182 142 192 Z" fill="#FCEBEC" stroke={PLUM} strokeWidth="2" />
       <g stroke={PLUM} strokeWidth="1.2" opacity="0.45">
         <path d="M66 166 Q80 161 93 166" />
         <path d="M66 173 Q80 168 93 173" />
@@ -193,7 +193,7 @@ export default function CatMascot({ expression = 'curious', size = 160, classNam
       <ellipse cx="100" cy="166" rx="28" ry="24" fill={MUZZLE} />
       {/* scarf */}
       <path d="M66 132 Q100 148 134 132 L132 142 Q100 156 68 142 Z" fill={SAGE} />
-      <path d="M116 142 L126 168 L114 166 L110 146 Z" fill={SAGE} stroke="#7F9877" strokeWidth="1" />
+      <path d="M116 142 L126 168 L114 166 L110 146 Z" fill={SAGE} stroke="#8E2A4A" strokeWidth="1" />
       {/* ears */}
       <path d="M52 70 L58 26 L90 52 Z" fill={FUR} />
       <path d="M148 70 L142 26 L110 52 Z" fill={FUR} />
@@ -222,7 +222,7 @@ export default function CatMascot({ expression = 'curious', size = 160, classNam
       <path d="M94 89 Q100 85 106 89" stroke={PLUM} strokeWidth="2.6" fill="none" />
 
       {/* nose + mouth */}
-      <path d="M95 104 L105 104 L100 109.5 Z" fill={PINK} stroke="#C97E95" strokeWidth="1" strokeLinejoin="round" />
+      <path d="M95 104 L105 104 L100 109.5 Z" fill={PINK} stroke="#D2617B" strokeWidth="1" strokeLinejoin="round" />
       <Mouth expression={expression} />
 
       {/* whiskers */}
@@ -237,7 +237,7 @@ export default function CatMascot({ expression = 'curious', size = 160, classNam
         <text x="150" y="50" fontFamily="Fraunces, serif" fontSize="20" fill={PLUM} opacity="0.7">z</text>
       )}
       {expression === 'thinking' && (
-        <g fill="#fffdf8" stroke={PLUM} strokeWidth="1.5">
+        <g fill="#FFF8F8" stroke={PLUM} strokeWidth="1.5">
           <circle cx="160" cy="58" r="4" />
           <circle cx="172" cy="42" r="7" />
         </g>

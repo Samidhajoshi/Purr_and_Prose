@@ -17,9 +17,9 @@ Purr & Prose is a personalised book recommendation platform with a hybrid recomm
 |---|---|---|
 | 1. Foundation | Structure, schema, auth (register/login/JWT), profile, design system, mascot | **Done** |
 | 2. Core | Catalogue ingestion, search and filters, onboarding, preferences, library | **Done** |
-| 3. Intelligence | Readability classifier, TF-IDF + co-reading similarity, hybrid ranker, explanations, offline evaluation ([docs/EVALUATION.md](docs/EVALUATION.md)) | **Done** (classifier accuracy waits for human labels) |
-| 4. Dashboard | Personalised home, analytics, reading goals | Next |
-| 5. Quality | Offline evaluation (P@10, R@10, NDCG@10, coverage), hardening, deployment | Planned |
+| 3. Intelligence | Readability classifier, TF-IDF + co-reading similarity, hybrid ranker, explanations, offline evaluation ([docs/EVALUATION.md](docs/EVALUATION.md)) | **Done** |
+| 4. Dashboard | Goal meter, Because you read…, popular in your genres, trending, hidden gems, reading stats page | **Done** |
+| 5. Quality | Hardening, security review, responsive/accessibility pass, deployment | Next |
 
 ## Prerequisites
 
@@ -154,6 +154,13 @@ All responses share one envelope: `{ "success": true, "data": ... }` or `{ "succ
 | GET | `/api/recommendations?limit=&includeRead=` | user | Hybrid-ranked feed with per-signal scores and reasons. Read books are left out unless `includeRead=true`. |
 | GET | `/api/recommendations/similar/{bookId}` | user | Similar books by other authors (content + co-reading), with reasons. |
 | GET | `/api/recommendations/explain/{bookId}` | user | Why this book would suit you (the explanation on the details page). |
+| GET | `/api/recommendations/because-you-read?limit=` | user | Books similar to one you recently loved (else finished, else are reading); your shelves are excluded. `seed` is null when there is no suitable book. |
+| GET | `/api/discover/trending?limit=` | user | Books other readers shelved most in the last 30 days (`source=COMMUNITY`); with too little activity, catalogue popularity (`source=CATALOGUE`). |
+| GET | `/api/discover/favourite-genres?limit=` | user | Most popular books in your favourite genres (`note=NO_FAVOURITE_GENRES` if none are set). |
+| GET | `/api/discover/hidden-gems?limit=` | user | Bayesian-average rating ≥ 10 ratings, bottom 40% of popularity, one per author, your genres first. |
+| GET | `/api/analytics/overview` | user | Shelf counts, yearly goal and pace, pages read, average rating given, milestones. |
+| GET | `/api/analytics/genres` | user | Genre, author and reading-level mix of the books you have read. |
+| GET | `/api/analytics/reading-activity?months=` | user | Books finished and started per month (1–36 months); undated reads are counted separately. |
 | POST | `/api/admin/books/{id}/classify` | admin | `{"level":"MEDIUM"}` sets a manual level; an empty body runs the classifier. Manual always wins. |
 | DELETE | `/api/admin/books/{id}/manual-level` | admin | Remove the manual level; the latest automatic prediction applies again. |
 | GET | `/api/admin/books/{id}/level-history` | admin | All predictions and overrides, with features and model version. |

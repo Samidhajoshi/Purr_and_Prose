@@ -20,4 +20,11 @@ public final class RecommendationDtos {
 
     public record RecommendationFeed(List<RecommendedBook> items, Map<String, Double> weights, boolean strictLevel) {
     }
+
+    /**
+     * Books similar to {@code seed}. {@code seedKind} is LOVED (rated 4–5), READ (finished, not disliked) or
+     * READING (currently reading); all three are null when the reader has no suitable book yet.
+     */
+    public record BecauseYouRead(BookSummary seed, String seedKind, List<RecommendedBook> items) {
+    }
 }

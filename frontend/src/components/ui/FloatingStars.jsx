@@ -20,7 +20,7 @@ export default function FloatingStars() {
           className="absolute animate-twinkle"
           style={{ top: s.top, left: s.left, animationDelay: `${s.delay}s` }}
         >
-          <path d="M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z" fill="#C9B6E4" />
+          <path d="M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z" fill="#EB7B91" />
         </svg>
       ))}
     </div>

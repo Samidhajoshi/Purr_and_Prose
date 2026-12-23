@@ -57,7 +57,7 @@ export default function RegisterPage() {
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         {formError && (
-          <p role="alert" className="rounded-xl bg-blush px-4 py-3 text-sm font-semibold text-rose-deep">
+          <p role="alert" className="rounded-xl bg-blush px-4 py-3 text-sm font-semibold text-danger">
             {formError}
           </p>
         )}
@@ -93,9 +93,9 @@ export default function RegisterPage() {
         <Button type="submit" loading={submitting} className="mt-2 w-full">
           Create my account
         </Button>
-        <p className="text-center text-sm text-plum-soft">
+        <p className="text-center text-sm text-secondary">
           Already have a card?{' '}
-          <Link to="/login" className="font-bold text-plum underline decoration-lavender decoration-2 underline-offset-4">
+          <Link to="/login" className="font-bold text-primary underline decoration-accent decoration-2 underline-offset-4">
             Log in
           </Link>
         </p>

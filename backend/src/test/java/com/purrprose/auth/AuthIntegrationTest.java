@@ -32,9 +32,13 @@ class AuthIntegrationTest {
     @Autowired ObjectMapper json;
     @Autowired UserRepository users;
     @Autowired UserPreferencesRepository preferences;
+    @Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
 
     @BeforeEach
     void clean() {
+        // Rows other test classes leave behind that reference users (the test context is shared).
+        jdbc.update("delete from book_level_predictions");
+        jdbc.update("delete from user_books");
         preferences.deleteAll();
         users.deleteAll();
     }

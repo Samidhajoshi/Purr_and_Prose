@@ -1,6 +1,7 @@
 package com.purrprose.recommendation;
 
 import com.purrprose.common.ApiResponse;
+import com.purrprose.recommendation.dto.RecommendationDtos.BecauseYouRead;
 import com.purrprose.recommendation.dto.RecommendationDtos.RecommendationFeed;
 import com.purrprose.recommendation.dto.RecommendationDtos.RecommendedBook;
 import com.purrprose.security.UserPrincipal;
@@ -46,5 +47,11 @@ public class RecommendationController {
     @GetMapping("/explain/{bookId}")
     public ApiResponse<RecommendedBook> explain(@PathVariable Long bookId, @AuthenticationPrincipal UserPrincipal user) {
         return ApiResponse.ok(recommendations.explain(bookId, user.id()));
+    }
+
+    @GetMapping("/because-you-read")
+    public ApiResponse<BecauseYouRead> becauseYouRead(@RequestParam(defaultValue = "8") @Min(1) @Max(30) int limit,
+                                                      @AuthenticationPrincipal UserPrincipal user) {
+        return ApiResponse.ok(recommendations.becauseYouRead(user.id(), limit));
     }
 }

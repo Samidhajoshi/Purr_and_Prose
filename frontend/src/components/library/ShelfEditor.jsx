@@ -121,7 +121,7 @@ export function ShelfDetails({ entry, onSaved, onRemoved }) {
             step="1"
             value={form.progressPercent}
             onChange={(e) => set('progressPercent')(Number(e.target.value))}
-            className="accent-plum"
+            className="accent-primary"
           />
         </label>
       )}
@@ -142,15 +142,15 @@ export function ShelfDetails({ entry, onSaved, onRemoved }) {
           value={form.notes}
           onChange={(e) => set('notes')(e.target.value)}
           placeholder="Favourite quotes, thoughts, who recommended it…"
-          className="rounded-xl border-2 border-cocoa/15 bg-white/80 px-3 py-2 text-plum focus:border-lavender focus:ring-4 focus:ring-lilac focus:outline-none"
+          className="rounded-xl border-2 border-secondary/15 bg-white/80 px-3 py-2 text-primary focus:border-accent focus:ring-4 focus:ring-petal focus:outline-none"
         />
-        <span className="text-xs text-plum-soft">Only you can see these.</span>
+        <span className="text-xs text-secondary">Only you can see these.</span>
       </label>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Button type="submit" loading={saving} disabled={!dirty}>
           Save changes
         </Button>
-        <Button variant="ghost" onClick={remove} loading={removing} className="text-rose-deep">
+        <Button variant="ghost" onClick={remove} loading={removing} className="text-danger">
           <Trash2 className="size-4" aria-hidden="true" /> Remove from library
         </Button>
       </div>
@@ -168,7 +168,7 @@ function DateField({ label, value, onChange, min }) {
         min={min ?? undefined}
         max={today()}
         onChange={(e) => onChange(e.target.value || null)}
-        className="w-full rounded-xl border-2 border-cocoa/15 bg-white/80 px-3 py-2 text-plum focus:border-lavender focus:ring-4 focus:ring-lilac focus:outline-none"
+        className="w-full rounded-xl border-2 border-secondary/15 bg-white/80 px-3 py-2 text-primary focus:border-accent focus:ring-4 focus:ring-petal focus:outline-none"
       />
     </label>
   )
