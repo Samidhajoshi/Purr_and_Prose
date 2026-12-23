@@ -1,0 +1,20 @@
+# Fast in-memory profile for the auth/API tests. The MySQL-specific Flyway migration is checked
+# separately against real MySQL (see README, "Verifying the schema").
+spring:
+  datasource:
+    url: jdbc:h2:mem:purrprose;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    # Test-only key (48 random bytes, base64). Never reuse outside tests.
+    secret: "dGVzdC1vbmx5LXB1cnItYW5kLXByb3NlLWp3dC1zZWNyZXQtNDgtYnl0ZXMhIQ=="
+    expiration-minutes: 60
+  cors:
+    allowed-origins: http://localhost:5173

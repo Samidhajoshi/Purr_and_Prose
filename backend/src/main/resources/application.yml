@@ -1,0 +1,44 @@
+# All secrets come from environment variables (or a git-ignored backend/.env file).
+spring:
+  application:
+    name: purr-prose-backend
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/purr_prose?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:purr}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # Flyway owns the schema
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        type.preferred_instant_jdbc_type: TIMESTAMP   # map Instant to the TIMESTAMP(6) columns
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}               # base64, >= 32 bytes decoded
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
+    issuer: purr-and-prose
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  ml-service:
+    base-url: ${ML_SERVICE_URL:http://localhost:8000}
+    api-key: ${ML_SERVICE_API_KEY:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
