@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hmac
 import logging
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from typing import Literal
 
@@ -27,7 +28,19 @@ from app.engine import Engine, EngineHolder, mysql_engine_factory
 from app.recommender import Recommendation
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-app = FastAPI(title="Purr & Prose ML service", version="0.3.0")
+log = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if not get_settings().ml_service_api_key:
+        # Fine on 127.0.0.1 for local development; never expose the service like this.
+        log.warning("ML_SERVICE_API_KEY is not set: the /internal endpoints accept calls without a key. "
+                    "Set the same key here and in the backend before binding to anything but localhost.")
+    yield
+
+
+app = FastAPI(title="Purr & Prose ML service", version="0.3.0", lifespan=lifespan)
 
 Level = Literal["BEGINNER", "MEDIUM", "ADVANCED"]
 Status = Literal["WANT_TO_READ", "CURRENTLY_READING", "READ", "DROPPED"]

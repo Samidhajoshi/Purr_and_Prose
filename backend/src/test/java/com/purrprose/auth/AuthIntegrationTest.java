@@ -14,6 +14,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.util.Map;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -149,10 +151,68 @@ class AuthIntegrationTest {
         mvc.perform(put("/api/users/me/password").header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"currentPassword\":\"whiskers123\",\"newPassword\":\"newpurr456\"}"))
-                .andExpect(status().isNoContent());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.token").isNotEmpty());
 
         mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"prof@example.com\",\"password\":\"newpurr456\"}"))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void passwordChangeSignsOutOtherSessionsButKeepsTheNewOne() throws Exception {
+        String laptop = tokenOf(register("revoke@example.com", "whiskers123", "Reader"));
+        String phone = tokenOf(login("revoke@example.com", "whiskers123"));
+
+        MvcResult changed = mvc.perform(put("/api/users/me/password").header("Authorization", "Bearer " + laptop)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"currentPassword\":\"whiskers123\",\"newPassword\":\"newpurr456\"}"))
+                .andExpect(status().isOk()).andReturn();
+        String fresh = tokenOf(changed);
+
+        // Both old tokens are revoked at once, even though they have not expired.
+        for (String old : new String[]{laptop, phone}) {
+            mvc.perform(get("/api/users/me").header("Authorization", "Bearer " + old))
+                    .andExpect(status().isUnauthorized());
+        }
+        mvc.perform(get("/api/users/me").header("Authorization", "Bearer " + fresh))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.email").value("revoke@example.com"));
+    }
+
+    @Test
+    void repeatedWrongPasswordsLockTheAccountForThisAddressEvenWithTheRightOne() throws Exception {
+        register("brute@example.com", "whiskers123", "Reader");
+        for (int i = 0; i < 5; i++) {
+            mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"email\":\"brute@example.com\",\"password\":\"guess" + i + "abc\"}"))
+                    .andExpect(status().isUnauthorized());
+        }
+        mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"BRUTE@example.com\",\"password\":\"whiskers123\"}"))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.error.code").value("TOO_MANY_ATTEMPTS"));
+        // Other accounts are unaffected.
+        register("bystander@example.com", "whiskers123", "Reader");
+        login("bystander@example.com", "whiskers123");
+    }
+
+    @Test
+    void aSuccessfulLoginClearsEarlierFailures() throws Exception {
+        register("forgetful@example.com", "whiskers123", "Reader");
+        for (int round = 0; round < 2; round++) {
+            for (int i = 0; i < 4; i++) {
+                mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                                .content("{\"email\":\"forgetful@example.com\",\"password\":\"oops" + i + "abc\"}"))
+                        .andExpect(status().isUnauthorized());
+            }
+            login("forgetful@example.com", "whiskers123");   // 4 + 4 failures, but never 5 in a row
+        }
+    }
+
+    private MvcResult login(String email, String password) throws Exception {
+        return mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("email", email, "password", password))))
+                .andExpect(status().isOk()).andReturn();
     }
 }

@@ -1,5 +1,7 @@
 package com.purrprose.user;
 
+import com.purrprose.auth.AuthService;
+import com.purrprose.auth.dto.AuthResponse;
 import com.purrprose.common.exception.ApiException;
 import com.purrprose.user.dto.ChangePasswordRequest;
 import com.purrprose.user.dto.UpdateProfileRequest;
@@ -14,10 +16,12 @@ public class UserService {
 
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
+    private final AuthService authService;
 
-    public UserService(UserRepository users, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository users, PasswordEncoder passwordEncoder, AuthService authService) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
+        this.authService = authService;
     }
 
     @Transactional(readOnly = true)
@@ -33,12 +37,17 @@ public class UserService {
     }
 
     @Transactional
-    public void changePassword(Long userId, ChangePasswordRequest req) {
+    /**
+     * Changes the password and revokes every existing session (other devices, and a stolen token if any).
+     * Returns a fresh session so the caller stays signed in.
+     */
+    public AuthResponse changePassword(Long userId, ChangePasswordRequest req) {
         User user = load(userId);
         if (!passwordEncoder.matches(req.currentPassword(), user.getPasswordHash())) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "WRONG_PASSWORD", "Your current password is incorrect.");
         }
-        user.setPasswordHash(passwordEncoder.encode(req.newPassword()));
+        user.changePassword(passwordEncoder.encode(req.newPassword()));
+        return authService.tokenFor(user);
     }
 
     User load(Long userId) {

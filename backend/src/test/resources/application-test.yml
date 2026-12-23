@@ -18,3 +18,8 @@ app:
     expiration-minutes: 60
   cors:
     allowed-origins: http://localhost:5173
+  throttle:
+    # Every test registers users from the same MockMvc address; keep the per-IP limits out of the way.
+    # The per-account login limit keeps its real value so AuthIntegrationTest can check it.
+    login-failures-per-ip: 100000
+    registrations-per-ip: 100000

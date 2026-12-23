@@ -9,6 +9,7 @@ export const authApi = {
 export const userApi = {
   me: () => unwrap(client.get('/users/me')),
   updateProfile: ({ displayName }) => unwrap(client.patch('/users/me', { displayName })),
+  /** Resolves to a fresh session ({ token, user }); every older token is revoked by the server. */
   changePassword: ({ currentPassword, newPassword }) =>
-    client.put('/users/me/password', { currentPassword, newPassword }),
+    unwrap(client.put('/users/me/password', { currentPassword, newPassword })),
 }

@@ -40,6 +40,10 @@ public class User {
     @Column(name = "onboarding_completed", nullable = false)
     private boolean onboardingCompleted;
 
+    /** Incremented on every password change; JWTs carrying an older version are rejected. */
+    @Column(name = "token_version", nullable = false)
+    private int tokenVersion;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
@@ -70,8 +74,14 @@ public class User {
         return passwordHash;
     }
 
-    public void setPasswordHash(String passwordHash) {
+    /** Sets a new password hash and revokes every session issued so far. */
+    public void changePassword(String passwordHash) {
         this.passwordHash = passwordHash;
+        this.tokenVersion++;
+    }
+
+    public int getTokenVersion() {
+        return tokenVersion;
     }
 
     public String getDisplayName() {

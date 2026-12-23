@@ -23,6 +23,7 @@ import java.util.Optional;
 public class JwtService {
 
     private static final int MIN_KEY_BYTES = 32; // HMAC-SHA JWTs require >= 256-bit keys
+    private static final String VERSION_CLAIM = "ver";
 
     private final SecretKey key;
     private final long expirationMinutes;
@@ -45,13 +46,15 @@ public class JwtService {
         this.clock = clock;
     }
 
-    public IssuedToken issue(UserPrincipal user) {
+    /** @param tokenVersion the user's current token version (see {@code User#getTokenVersion}) */
+    public IssuedToken issue(UserPrincipal user, int tokenVersion) {
         Instant now = clock.instant();
         Instant expiresAt = now.plus(expirationMinutes, ChronoUnit.MINUTES);
         String token = Jwts.builder()
                 .issuer(issuer)
                 .subject(String.valueOf(user.id()))
                 .claim("role", user.role())
+                .claim(VERSION_CLAIM, tokenVersion)
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(expiresAt))
                 .signWith(key)
@@ -59,8 +62,8 @@ public class JwtService {
         return new IssuedToken(token, expiresAt);
     }
 
-    /** @return the user id if the token is authentic, unexpired and from this issuer; empty otherwise. */
-    public Optional<Long> verify(String token) {
+    /** @return the user id and token version if the token is authentic, unexpired and from this issuer; empty otherwise. */
+    public Optional<VerifiedToken> verify(String token) {
         try {
             Claims claims = Jwts.parser()
                     .verifyWith(key)
@@ -69,12 +72,17 @@ public class JwtService {
                     .build()
                     .parseSignedClaims(token)
                     .getPayload();
-            return Optional.of(Long.parseLong(claims.getSubject()));
+            Integer version = claims.get(VERSION_CLAIM, Integer.class);   // absent in tokens issued before Phase 5 -> 0
+            return Optional.of(new VerifiedToken(Long.parseLong(claims.getSubject()), version == null ? 0 : version));
         } catch (JwtException | IllegalArgumentException e) {
             return Optional.empty();
         }
     }
 
     public record IssuedToken(String token, Instant expiresAt) {
+    }
+
+    /** A token that passed signature, issuer and expiry checks. */
+    public record VerifiedToken(long userId, int version) {
     }
 }

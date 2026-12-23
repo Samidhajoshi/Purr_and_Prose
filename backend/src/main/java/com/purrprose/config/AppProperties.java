@@ -15,7 +15,7 @@ import java.util.List;
  */
 @Validated
 @ConfigurationProperties(prefix = "app")
-public record AppProperties(@Valid Jwt jwt, @Valid Cors cors, @Valid MlService mlService) {
+public record AppProperties(@Valid Jwt jwt, @Valid Cors cors, @Valid MlService mlService, @Valid Throttle throttle) {
 
     public record Jwt(
             @NotBlank(message = "JWT_SECRET must be set") String secret,
@@ -27,5 +27,13 @@ public record AppProperties(@Valid Jwt jwt, @Valid Cors cors, @Valid MlService m
     }
 
     public record MlService(@NotBlank String baseUrl, String apiKey) {
+    }
+
+    /** Limits for the public auth endpoints, per fixed window (see AuthThrottle). */
+    public record Throttle(
+            @Min(1) long windowMinutes,
+            @Min(1) int loginFailuresPerAccount,
+            @Min(1) int loginFailuresPerIp,
+            @Min(1) int registrationsPerIp) {
     }
 }

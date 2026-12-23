@@ -17,7 +17,8 @@ import java.io.IOException;
 /**
  * Authenticates requests that carry {@code Authorization: Bearer <jwt>}.
  * An invalid or missing token leaves the request anonymous; protected routes then get 401 from
- * {@link JsonSecurityErrorHandlers}. The user is reloaded so deleted users and role changes take effect immediately.
+ * {@link JsonSecurityErrorHandlers}. The user is reloaded so deleted users, role changes and password changes
+ * (which bump the user's token version, revoking older tokens) take effect immediately.
  */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -39,7 +40,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (header != null && header.startsWith(PREFIX)
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
             jwtService.verify(header.substring(PREFIX.length()).trim())
-                    .flatMap(users::findById)
+                    .flatMap(token -> users.findById(token.userId())
+                            .filter(user -> user.getTokenVersion() == token.version()))
                     .map(UserPrincipal::from)
                     .ifPresent(principal -> {
                         var auth = new UsernamePasswordAuthenticationToken(principal, null, principal.getAuthorities());

@@ -48,6 +48,7 @@ function ProfileForm() {
 
 function PasswordForm() {
   const toast = useToast()
+  const { acceptSession } = useAuth()
   const empty = { currentPassword: '', newPassword: '', confirm: '' }
   const [form, setForm] = useState(empty)
   const [errors, setErrors] = useState({})
@@ -63,9 +64,10 @@ function PasswordForm() {
     if (Object.keys(errs).length) return
     setSaving(true)
     try {
-      await userApi.changePassword(form)
+      // The server signs out every other session and hands this tab a fresh token.
+      acceptSession(await userApi.changePassword(form))
       setForm(empty)
-      toast.success('Password changed.')
+      toast.success('Password changed. Any other devices have been signed out.')
     } catch (err) {
       setErrors(
         err.code === 'WRONG_PASSWORD' ? { currentPassword: err.message } : { ...err.fieldErrors, form: err.message },

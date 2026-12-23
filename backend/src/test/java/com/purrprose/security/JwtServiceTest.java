@@ -24,14 +24,21 @@ class JwtServiceTest {
     @Test
     void issuedTokenVerifiesToTheUserId() {
         JwtService jwt = service(SECRET, Clock.fixed(T0, ZoneOffset.UTC));
-        var issued = jwt.issue(USER);
-        assertThat(jwt.verify(issued.token())).contains(42L);
+        var issued = jwt.issue(USER, 0);
+        assertThat(jwt.verify(issued.token())).contains(new JwtService.VerifiedToken(42L, 0));
         assertThat(issued.expiresAt()).isEqualTo(T0.plus(Duration.ofMinutes(60)));
     }
 
     @Test
+    void tokenCarriesTheVersionItWasIssuedUnder() {
+        JwtService jwt = service(SECRET, Clock.systemUTC());
+        assertThat(jwt.verify(jwt.issue(USER, 3).token())).get()
+                .extracting(JwtService.VerifiedToken::version).isEqualTo(3);
+    }
+
+    @Test
     void expiredTokenIsRejected() {
-        String token = service(SECRET, Clock.fixed(T0, ZoneOffset.UTC)).issue(USER).token();
+        String token = service(SECRET, Clock.fixed(T0, ZoneOffset.UTC)).issue(USER, 0).token();
         JwtService later = service(SECRET, Clock.fixed(T0.plus(Duration.ofMinutes(61)), ZoneOffset.UTC));
         assertThat(later.verify(token)).isEmpty();
     }
@@ -39,14 +46,14 @@ class JwtServiceTest {
     @Test
     void tokenSignedWithAnotherKeyIsRejected() {
         String otherSecret = "YW5vdGhlci1rZXktdGhhdC1pcy1hbHNvLWZvcnR5LWVpZ2h0LWJ5dGVzLWxvbmch";
-        String forged = service(otherSecret, Clock.systemUTC()).issue(USER).token();
+        String forged = service(otherSecret, Clock.systemUTC()).issue(USER, 0).token();
         assertThat(service(SECRET, Clock.systemUTC()).verify(forged)).isEmpty();
     }
 
     @Test
     void tamperedOrGarbageTokensAreRejected() {
         JwtService jwt = service(SECRET, Clock.systemUTC());
-        String token = jwt.issue(USER).token();
+        String token = jwt.issue(USER, 0).token();
         assertThat(jwt.verify(token.substring(0, token.length() - 2) + "xx")).isEmpty();
         assertThat(jwt.verify("not-a-jwt")).isEmpty();
         assertThat(jwt.verify("")).isEmpty();

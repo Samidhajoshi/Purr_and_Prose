@@ -43,7 +43,7 @@ The ML service is **stateless with respect to users**. Spring Boot sends it a co
 
 ```
 purr-and-prose/
-├── README.md
+├── README.md                # overview, results, setup (API list in docs/API.md)
 ├── .env.example                 # every variable used by any service
 ├── docker-compose.yml           # optional: MySQL for local dev
 ├── docs/
@@ -103,8 +103,13 @@ purr-and-prose/
 
 ### 3.1 Authentication
 1. `POST /api/auth/register` → validate → BCrypt-hash the password → insert `users` and an empty `user_preferences` row in one transaction → return `{token, user}`.
-2. `POST /api/auth/login` → `AuthenticationManager` checks the BCrypt hash → return an HMAC-SHA-signed JWT (HS384 with a 48-byte key) (`sub` = user id, `role`, `exp`).
-3. Each later request sends `Authorization: Bearer <jwt>`. `JwtAuthenticationFilter` verifies the signature and expiry and loads the user. Admin routes need `ROLE_ADMIN`.
+2. `POST /api/auth/login` → `AuthThrottle` check → `AuthenticationManager` checks the BCrypt hash → return an HMAC-SHA-signed JWT (HS384 with a 48-byte key) (`sub` = user id, `role`, `ver`, `exp`).
+3. Each later request sends `Authorization: Bearer <jwt>`. `JwtAuthenticationFilter` verifies the signature, issuer and expiry, loads the user, and rejects the token if its `ver` differs from `users.token_version`. Admin routes need `ROLE_ADMIN`.
+
+**Hardening (phase 5).**
+- *Brute force.* `AuthThrottle` is an in-memory fixed-window limiter: 5 failed logins per account and address, 50 per address, 10 sign-ups per address, per 15 minutes. It answers 429 `TOO_MANY_ATTEMPTS`. A successful login clears the account's count. State lives in one JVM, so it resets on restart and is not shared between instances; a multi-instance deployment would need a shared store such as Redis. The client address is the TCP peer: `X-Forwarded-For` is ignored because any client can set it.
+- *Session revocation.* Changing the password increments `users.token_version` (migration V2), which invalidates every token issued before, on every device, and returns a fresh token for the current tab. Logout is still client-side only: a copied token stays valid until it expires or the password changes.
+- *Known, accepted:* sign-up reveals whether an email is registered (`EMAIL_TAKEN`); login does not.
 4. The frontend keeps the token in `localStorage`. On a 401, the axios interceptor clears the session and redirects to `/login`.
    *Trade-off:* `localStorage` can be read by XSS, while an HttpOnly cookie cannot, but cookies need CSRF protection. Mitigations here: short token lifetime (default 24 h), a strict Content-Security-Policy in production, and no `dangerouslySetInnerHTML`. Moving to cookies later is a contained change in `api/client.js` and `SecurityConfig`.
 

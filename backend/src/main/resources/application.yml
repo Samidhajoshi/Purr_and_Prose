@@ -36,6 +36,11 @@ app:
   ml-service:
     base-url: ${ML_SERVICE_URL:http://localhost:8000}
     api-key: ${ML_SERVICE_API_KEY:}
+  throttle:                             # per fixed window; in-memory, single instance (see AuthThrottle)
+    window-minutes: ${AUTH_THROTTLE_WINDOW_MINUTES:15}
+    login-failures-per-account: ${AUTH_LOGIN_FAILURES_PER_ACCOUNT:5}
+    login-failures-per-ip: ${AUTH_LOGIN_FAILURES_PER_IP:50}
+    registrations-per-ip: ${AUTH_REGISTRATIONS_PER_IP:10}
 
 management:
   endpoints:
