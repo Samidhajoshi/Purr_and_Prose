@@ -1,6 +1,7 @@
 # Purr & Prose 🐈📚
 
 *Find your next chapter, one purr at a time.*
+<img width="1917" height="947" alt="image" src="https://github.com/user-attachments/assets/077d8e44-601c-46dd-aa04-5d377197562a" />
 
 ## 1. About the project
 
@@ -11,7 +12,11 @@ What a reader can do:
 - **Sign up and get onboarded.** Pick a reading level (Beginner, Medium or Advanced), favourite genres and authors, books already read, a preferred book length and a yearly reading goal. All of these can be changed later.
 - **Get recommendations with reasons.** Every recommended book says *why*, for example "Recommended because you enjoyed *The Hobbit*", based on the signals that actually ranked it.
 - **Browse the home dashboard.** Recommended for you, Because you read…, Continue reading, Popular in your genres, Trending, Hidden gems and reading-goal progress.
+  <img width="1917" height="1022" alt="image" src="https://github.com/user-attachments/assets/10fce187-266c-43db-8ffb-83d3cd9e6002" />
+
 - **Search the catalogue.** About 1,000 books, searchable by title, author or ISBN, with filters for genre, reading level, year, rating, length and read status.
+  <img width="1916" height="1037" alt="image" src="https://github.com/user-attachments/assets/d553c8f7-481a-4de8-a73c-c7728f241f92" />
+
 - **Keep a library.** Four shelves (Want to Read, Currently Reading, Read, Dropped), with ratings, private notes, progress and dates.
 - **See reading stats.** Books per month, favourite genres and authors, reading-level mix, goal pace and milestones, all from the reader's own activity.
 - **See a reading level for every book.** Levels are estimated automatically from the book's text, with an honest confidence score. A librarian (admin) can set a level by hand, and a manual level always wins.
