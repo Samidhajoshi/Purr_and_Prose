@@ -1,0 +1,3 @@
+# fetch_catalogue.py uses only the standard library; the loader needs the MySQL driver.
+mysql-connector-python>=9.0
+pytest>=8.0

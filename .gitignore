@@ -1,0 +1,31 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# backend
+backend/target/
+*.class
+
+# frontend
+frontend/node_modules/
+frontend/dist/
+
+# ml-service
+ml-service/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+ml-service/artifacts/
+# downloaded and derived datasets (goodbooks-10k, Gutenberg texts); rebuild per README section 3b
+ml-service/data/
+
+# ingestion cache (raw API responses)
+ingestion/cache/
+
+# editors / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,232 @@
+{
+  "labelled_books": 49,
+  "label_distribution": {
+    "BEGINNER": 23,
+    "ADVANCED": 9,
+    "MEDIUM": 17
+  },
+  "date": "2026-12-23",
+  "inter_rater": {
+    "n": 49,
+    "exact_agreement": 1.0,
+    "quadratic_kappa": 1.0
+  },
+  "provisional_all": {
+    "n": 49,
+    "accuracy": 0.5714285714285714,
+    "accuracy_ci95": [
+      0.42857142857142855,
+      0.7142857142857143
+    ],
+    "macro_f1": 0.554074074074074,
+    "quadratic_kappa": 0.3762376237623761,
+    "confusion_matrix": {
+      "labels": [
+        "BEGINNER",
+        "MEDIUM",
+        "ADVANCED"
+      ],
+      "rows_are_human_labels": [
+        [
+          16,
+          4,
+          3
+        ],
+        [
+          9,
+          7,
+          1
+        ],
+        [
+          2,
+          2,
+          5
+        ]
+      ]
+    }
+  },
+  "provisional_description": {
+    "n": 9,
+    "accuracy": 0.2222222222222222,
+    "accuracy_ci95": [
+      0.0,
+      0.5555555555555556
+    ],
+    "macro_f1": 0.14814814814814814,
+    "quadratic_kappa": -0.10322580645161294,
+    "confusion_matrix": {
+      "labels": [
+        "BEGINNER",
+        "MEDIUM",
+        "ADVANCED"
+      ],
+      "rows_are_human_labels": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ]
+      ]
+    }
+  },
+  "provisional_full_text_extract": {
+    "n": 40,
+    "accuracy": 0.65,
+    "accuracy_ci95": [
+      0.5,
+      0.8
+    ],
+    "macro_f1": 0.637485970819304,
+    "quadratic_kappa": 0.5663265306122449,
+    "confusion_matrix": {
+      "labels": [
+        "BEGINNER",
+        "MEDIUM",
+        "ADVANCED"
+      ],
+      "rows_are_human_labels": [
+        [
+          16,
+          2,
+          0
+        ],
+        [
+          9,
+          7,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  "by_confidence": {
+    "high": {
+      "n": 34,
+      "accuracy": 0.6470588235294118
+    },
+    "low": {
+      "n": 15,
+      "accuracy": 0.4
+    }
+  },
+  "provisional_prose": {
+    "n": 40,
+    "accuracy": 0.65,
+    "accuracy_ci95": [
+      0.5,
+      0.8
+    ],
+    "macro_f1": 0.637485970819304,
+    "quadratic_kappa": 0.5663265306122449,
+    "confusion_matrix": {
+      "labels": [
+        "BEGINNER",
+        "MEDIUM",
+        "ADVANCED"
+      ],
+      "rows_are_human_labels": [
+        [
+          16,
+          2,
+          0
+        ],
+        [
+          9,
+          7,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  "calibrated_loocv": {
+    "n": 40,
+    "accuracy": 0.525,
+    "accuracy_ci95": [
+      0.375,
+      0.675
+    ],
+    "macro_f1": 0.5597883597883597,
+    "quadratic_kappa": 0.4722222222222222,
+    "confusion_matrix": {
+      "labels": [
+        "BEGINNER",
+        "MEDIUM",
+        "ADVANCED"
+      ],
+      "rows_are_human_labels": [
+        [
+          10,
+          8,
+          0
+        ],
+        [
+          8,
+          8,
+          0
+        ],
+        [
+          0,
+          3,
+          3
+        ]
+      ]
+    }
+  },
+  "logistic_loocv": {
+    "n": 40,
+    "accuracy": 0.7,
+    "accuracy_ci95": [
+      0.575,
+      0.825
+    ],
+    "macro_f1": 0.6869658119658119,
+    "quadratic_kappa": 0.6774193548387097,
+    "confusion_matrix": {
+      "labels": [
+        "BEGINNER",
+        "MEDIUM",
+        "ADVANCED"
+      ],
+      "rows_are_human_labels": [
+        [
+          15,
+          3,
+          0
+        ],
+        [
+          6,
+          10,
+          0
+        ],
+        [
+          0,
+          3,
+          3
+        ]
+      ]
+    }
+  },
+  "calibrated_thresholds_all_data": [
+    79.4,
+    46.4
+  ]
+}
